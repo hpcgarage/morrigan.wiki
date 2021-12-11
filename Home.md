@@ -1,2 +1,2 @@
-Welcome to the Mórrigan wiki!
+Welcome to the Morrígan wiki!
 
