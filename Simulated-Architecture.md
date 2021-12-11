@@ -1,0 +1,3 @@
+The simulated architecture is a numa system made to resemble the Fujitsu A64FX. Cores are organized in to core memory groups (CMGs). Each CMG has a memory controller, an HBM stack, and a configurable number of cores. This picture only shows 2 groups, but due to a limitation in Kingsley, at least 4 are required, as noted in the image. The image is annotated with the component port and subcomponent names.
+
+![a depiction of the simulated architecture](https://github.com/hpcgarage/morrigan/blob/main/resources/arch.png?raw=true)
