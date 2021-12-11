@@ -16,3 +16,7 @@ If you look at the source code in `sst-elements/src/sst/elements/memHierarchy/me
 ## Initialization Errors on Ubuntu 20.04, gcc 9.3.0.
 See [this issue](https://github.com/sstsimulator/sst-core/issues/766) in the sst-core repo.
 
+## Kingsley requires at least 2 rows and 2 columns in the mesh
+Assumptions made in the initialization code of Kingsley force you to have at least 2 rows and 2 columns in the mesh.
+
+
