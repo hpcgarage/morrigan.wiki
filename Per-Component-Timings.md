@@ -24,7 +24,11 @@ int main (int argc, char *argv[])
 
 In Kingsley, the following methods are considered modeling functions:
 ```
+noc_mesh::clock_handler
+
 ```
+
+Note that ```route``` is a modeling function but is a subroutine that will be captured when handling other modeling functions. Additionally, it is called as part of non-modeling functions such as ```init```.
 
 ## Proper Benchmarking
 
