@@ -1,7 +1,7 @@
 An important first step in assessing the potential of the Morrígan project is determining the amount of time spent in each model. Do note that this is time spent in the modeling capacity of the component, and not the time spent in interfacing with other components. If we do model swapping as outlined in the original paper, we will only be able to save time on the models and not on any of the time spent sending messages between components. Thus, we need a way to determine time spent in each component. 
 
 ## Timer Resolution
-This technique relies on the availability of a high-resolution timer, as it will potentially be switched on and off very quickly. The code in [this repo](linky) will help you determine the resolution of the clock on your system.
+This technique relies on the availability of a high-resolution timer, as it will potentially be switched on and off very quickly. The code in [this repo](https://github.com/plavin/timer-test) will help you determine the resolution of the clock on your system.
 
 ## Kingsley
 
