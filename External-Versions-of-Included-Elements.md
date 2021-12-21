@@ -7,7 +7,7 @@ cp -R memHierarchy memHierarchyExt
 ```
 
 ### Step 2: Rename the component
-You should put this in a a file and run this from the `elements` directory (not the `memHierarchyExt` directory) as the file will edit itself otherwise.
+You should put this in a a file and run this from the `elements` directory (not the `memHierarchyExt` directory) as the file will edit itself otherwise. At this time I am unsure if this is necessary or not.
 
 ```bash
 # Exit if any command (importantly cd) fails
@@ -29,4 +29,25 @@ grep -rl '"memHierarchy"' * | xargs -i@ sed -i 's/"memHierarchy"/"memHierarchyEx
 
 # Create a file to mark that we have already renamed the files here
 touch .RENAMED
+```
+
+### Step 3: Compile normally and rename libraries
+```
+cd memHierarchyExt
+make
+mv libmemHierarchy.la libmemHierarchyExt.la
+mv .libs/libmemHierarchy.la .libs/libmemHierarchyExt.la
+mv .libs/libmemHierarchy.la .libs/libmemHierarchyExt.la
+```
+
+### Step 4: Register the component
+```
+sst-register memHierarchyExt memHierarchyExt_LIBDIR=$PWD/.libs
+sst-register SST_ELEMENT_SOURCE memHierarchyExt=$PWD
+```
+
+### Step 5: Check that registration was successful
+The following command should produce equivalent output to the original component (save the name).
+```
+sst-info memHierarchyExt
 ```
