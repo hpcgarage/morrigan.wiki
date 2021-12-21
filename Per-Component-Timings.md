@@ -29,7 +29,11 @@ noc_mesh::handle_input_r2r
 noc_mesh::handle_input_ep2r
 ```
 
-Note that ```route``` is a modeling function but is a subroutine that will be captured when handling other modeling functions. Additionally, it is called as part of non-modeling functions such as ```init``` and the ```noc_mesh``` constructor.
+### Notes
+
+While ```route``` is a modeling function but is a subroutine that will be captured when handling other modeling functions. Additionally, it is called as part of non-modeling functions such as ```init``` and the ```noc_mesh``` constructor.
+
+LinkControl is an integral part of Kingsley. I still need to determine if it can be swapped as well.
 
 ## Proper Benchmarking
 
