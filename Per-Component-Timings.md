@@ -1,7 +1,7 @@
 An important first step in assessing the potential of the Morrígan project is determining the amount of time spent in each model. Do note that this is time spent in the modeling capacity of the component, and not the time spent in interfacing with other components. If we do model swapping as outlined in the original paper, we will only be able to save time on the models and not on any of the time spent sending messages between components. Thus, we need a way to determine time spent in each component. 
 
 ## Timer Resolution
-This technique relies on the availability of a high-resolution timer, as it will potentially be switched on and off very quickly. The code below will print the timer resolution on your system. 
+This technique relies on the availability of a high-resolution timer, as it will potentially be switched on and off very quickly. The code below will print the timer resolution on your system.
 
 ```cpp
 #include <iostream>
@@ -18,5 +18,6 @@ int main (int argc, char *argv[])
 
     std::cout << "This means the minimum representable duration is " << dur << " seconds, which is " << dur * 1e9 << " nanosecond(s)." << std::endl;
 }
-~
 ```
+
+
