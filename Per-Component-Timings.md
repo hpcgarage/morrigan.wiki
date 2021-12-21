@@ -20,4 +20,15 @@ int main (int argc, char *argv[])
 }
 ```
 
+## Kingsley
 
+In Kingsley, the following methods are considered modeling functions:
+```
+```
+
+## Proper Benchmarking
+
+You need to consider the following when comparing timing results:
+
+1. You should make sure that the timings with and without the per-component timings are very close. As there is unavoidable variability in Ariel runs, you can't compare a single run with component timings to a run without. You need to get a range of times for both.
+2. All other stats should be disabled for a fair evaluation.
