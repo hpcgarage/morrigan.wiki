@@ -37,7 +37,7 @@ cd memHierarchyExt
 make
 mv libmemHierarchy.la libmemHierarchyExt.la
 mv .libs/libmemHierarchy.la .libs/libmemHierarchyExt.la
-mv .libs/libmemHierarchy.la .libs/libmemHierarchyExt.la
+mv .libs/libmemHierarchy.so .libs/libmemHierarchyExt.so
 ```
 
 ### Step 4: Register the component
