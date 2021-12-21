@@ -12,6 +12,14 @@ noc_mesh::handle_input_r2r
 noc_mesh::handle_input_ep2r
 ```
 
+## memHierarchy
+
+In memHierarchy, the following methods are considered modeling functions:
+```
+Cache::handleEvent
+Cache::clockTick
+```
+
 ### Notes
 
 1. While ```route``` is a modeling function but is a subroutine that will be captured when handling other modeling functions. Additionally, it is called as part of non-modeling functions such as ```init``` and the ```noc_mesh``` constructor.
