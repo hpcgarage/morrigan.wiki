@@ -3,6 +3,31 @@ An important first step in assessing the potential of the Morrígan project is d
 ## Timer Resolution
 This technique relies on the availability of a high-resolution timer, as it will potentially be switched on and off very quickly. The code in [this repo](https://github.com/plavin/timer-test) will help you determine the resolution of the clock on your system.
 
+## How to
+
+To add a component, you'll need to add a new statistic and a new variable that you register the statistic to at runtime. You'll need to add the variable to a header file and add register the statistic in a `cc` file. Example:
+
+In the .h file:
+```
+{"model_time", "Time spent in modeling", "ns", 1},
+...
+Statistic<uint64_t>* model_time;
+```
+
+In the .cc file during initialization, add 
+```
+model_time = registerStatistic<uint64_t>("model_time");
+```
+
+Also in the .cc file, add `#include <chrono>` and surround any modeling functionality with this timer:
+
+```
+auto model_start = chrono::steady_clock::now();
+...
+auto model_stop = chrono::steady_clock::now();
+auto model_delta = chrono::duration_cast<chrono::nanoseconds>(model_stop - model_start);
+model_time->addData(model_delta.count());
+```
 ## Kingsley
 
 In Kingsley, the following methods are considered modeling functions:
