@@ -22,10 +22,10 @@ model_time = registerStatistic<uint64_t>("model_time");
 Also in the .cc file, add `#include <chrono>` and surround any modeling functionality with this timer:
 
 ```
-auto model_start = chrono::steady_clock::now();
+auto model_start = std::chrono::steady_clock::now();
 ...
-auto model_stop = chrono::steady_clock::now();
-auto model_delta = chrono::duration_cast<chrono::nanoseconds>(model_stop - model_start);
+auto model_stop = std::chrono::steady_clock::now();
+auto model_delta = std::chrono::duration_cast<std::chrono::nanoseconds>(model_stop - model_start);
 model_time->addData(model_delta.count());
 ```
 
