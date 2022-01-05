@@ -28,6 +28,9 @@ auto model_stop = chrono::steady_clock::now();
 auto model_delta = chrono::duration_cast<chrono::nanoseconds>(model_stop - model_start);
 model_time->addData(model_delta.count());
 ```
+
+Then, in `$SST_ELEMENTS_ROOT/src/elements/ariel/` type `make`. Then go to `$SST_ELEMENTS_ROOT` and type `make install`.
+
 ## Kingsley
 
 In Kingsley, the following methods are considered modeling functions:
