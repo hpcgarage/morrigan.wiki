@@ -29,7 +29,7 @@ auto model_delta = chrono::duration_cast<chrono::nanoseconds>(model_stop - model
 model_time->addData(model_delta.count());
 ```
 
-Then, in `$SST_ELEMENTS_ROOT/src/elements/ariel/` type `make`. Then go to `$SST_ELEMENTS_ROOT` and type `make install`.
+Then, in `$SST_ELEMENTS_ROOT/src/sst/elements/ariel/` type `make`. Then go to `$SST_ELEMENTS_ROOT` and type `make install`.
 
 ## Kingsley
 
