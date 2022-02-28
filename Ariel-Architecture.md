@@ -82,3 +82,13 @@ Reverse engineer the instruction pointers though a map of the basic block extent
 2. Somehow share this information with the arielcore. Non-trivial, as these exist in separate processes. You'd likely need to create a new shared memory structure. 
 
 3. During runtime, every memory instruction that comes through Ariel (or perhaps only some percentage of them) will go through this map, which will tell you what BB this was in.
+
+# Some Documentation
+
+[Pin Instrumentation Arguments](https://people.cs.vt.edu/~gback/cs6304.spring07/pin2/Doc/Pin/html/group__INST__ARGS.html)
+ - Includes enums
+
+[Pin Generic Inspection API](https://people.cs.vt.edu/~gback/cs6304.spring07/pin2/Doc/Pin/html/group__INS__BASIC__API__GEN__IA32.html#ge1a9c8e921e678ac14c29d058818e857)
+
+[SST Ariel Summary](http://sst-simulator.org/SSTPages/SSTElementAriel/)
+ - Note: I'm not sure the "Multi-Level Memory Front End" is actually implemented. I see files called "simple". 
