@@ -57,6 +57,18 @@ We need a conditional branch vector (CBRV).
 
 ## Option 1: Send CBRV Information over the Tunnel
 
-In fesimple.cc, extend `InstrumentInstruction` to also capture information about call 
+1. In `fesimple.cc`, extend `InstrumentInstruction` to also capture information about conditional branches. According to [this StackOverflow post](https://stackoverflow.com/a/36085641/5066109), you can detect conditional branches with `if(INS_IsBranch(ins) && INS_HasFallThrough(ins))`. This should happen around line 579.
 
-## Option 2: Reverse engineer the instruction pointers though a map of the basic block extents and knowledge of where each conditional branch is. This might be faster, but will require more engineering. 
+2. This function will need a new callback, like `WriteInstructionWriteOnly`, e.g. `WriteConditionalBranch`. (Note - `WriteInstructionWriteOnly` is just a wrapper that calls three other functions. We can safely just look at `WriteInstructionWrite` for reference). This function will need access to the thread id and the instruction pointer. This should be enough, but the target address, and whether it was taken or not can also be grabbed. Respectively, the first three are IARG_THREAD_ID, IARG_INST_PTR, and IARG_BRANCH_TARGET_ADDR. I'm not sure how to check if it was taken, but I don't think ScarPhase needs this. Will update if that's wrong.
+
+3. New functions need to be added to properly write this information to the tunnel. Looking at WriteInstructionWrite, we will need to extend ac.command to include a command we can use, such as `ARIEL_CONDITIONAL_BRANCH`. We will then fill up the ip and addr fields as normal. We would probably need to extend this field to have space for whether a branch is taken or not. That should conclude the changes to `fesimple.cc`. 
+
+4. In the previous step, we mentioned a new ac.command. This is of type `ArielShmemCmd_t`. We can add a new instruction in `ariel_shmem.h`. Looking at this struct, it also needs a type for the instruction. Ariel isn't really set up to handle branches, so we should add a new type in `ariel_inst_class.h`, such as ARIEL_INST_BRANCH. Furthermore, we could probably encode the taken/not taken information in the `payload` member. Perhaps we could change payload to be a union type. Or one of the other members.
+
+5. I don't think `pin3frontend.{h,cc}` needs to be changed. Nor do `arielcpu.{h,cc}`.
+
+6. Now, let's look at `arielcore.cc`. Line 818 is a switch on the type of command. We'll have a new case here for the branch instruction. Since we're not actually doing anything with the branch, this line just needs to send the information to the phase detector. 
+
+## Option 2: BB Map
+
+Reverse engineer the instruction pointers though a map of the basic block extents and knowledge of where each conditional branch is. This might be faster, but will require more engineering. 
