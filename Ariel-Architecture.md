@@ -71,9 +71,9 @@ We need a conditional branch vector (CBRV).
 
 ## Option 2: BB Map
 
-Reverse engineer the instruction pointers though a map of the basic block extents and knowledge of where each conditional branch is. This might be faster, but will require more engineering. I believe this approach to be inferior to Option 1 above.
+Reverse engineer the instruction pointers though a map of the basic block extents and knowledge of where each conditional branch is. This might be faster, but will require more engineering. 
 
-**Actually, I don't think this approach would work. You'd have to take a memory reference, then look backwards at what conditional branch last executed. **
+**Actually, I don't think this approach would work. You'd have to take a memory reference, then look backwards at what conditional branch last executed. This seems impossible, or at least impractical without more tracing infrastructure. If you wanted BBVs, this would probably work, but it doesn't work for the CBRVs that ScarPhase uses.**
 
 1. Generate a map of all basic blocks in the startup for the pintool. Look at how BBs are already looped over for an idea of how to do this. 
 
@@ -81,4 +81,4 @@ Reverse engineer the instruction pointers though a map of the basic block extent
 
 2. Somehow share this information with the arielcore. Non-trivial, as these exist in separate processes. You'd likely need to create a new shared memory structure. 
 
-3. During runtime, every memory instruction that comes through Ariel (or perhaps only some percentage of them) will go through this map, which 
+3. During runtime, every memory instruction that comes through Ariel (or perhaps only some percentage of them) will go through this map, which will tell you what BB this was in.
