@@ -65,7 +65,7 @@ We need a conditional branch vector (CBRV).
 
 4. In the previous step, we mentioned a new ac.command. This is of type `ArielShmemCmd_t`. We can add a new instruction in `ariel_shmem.h`. Looking at this struct, it also needs a type for the instruction. Ariel isn't really set up to handle branches, so we should add a new type in `ariel_inst_class.h`, such as ARIEL_INST_BRANCH. Furthermore, we could probably encode the taken/not taken information in the `payload` member. Perhaps we could change payload to be a union type. Or one of the other members.
 
-5. I don't think `pin3frontend.{h,cc}` needs to be changed. Nor do `arielcpu.{h,cc}`.
+5. I don't think `pin3frontend.{h,cc}` need to be changed. Nor do `arielcpu.{h,cc}`.
 
 6. Now, let's look at `arielcore.cc`. Line 818 is a switch on the type of command. We'll have a new case here for the branch instruction. Since we're not actually doing anything with the branch, this line just needs to send the information to the phase detector. 
 
@@ -91,4 +91,4 @@ Reverse engineer the instruction pointers though a map of the basic block extent
 [Pin Generic Inspection API](https://people.cs.vt.edu/~gback/cs6304.spring07/pin2/Doc/Pin/html/group__INS__BASIC__API__GEN__IA32.html#ge1a9c8e921e678ac14c29d058818e857)
 
 [SST Ariel Summary](http://sst-simulator.org/SSTPages/SSTElementAriel/)
- - Note: I'm not sure the "Multi-Level Memory Front End" is actually implemented. I see files called "simple". 
+ - I'm not sure the "Multi-Level Memory Front End" is actually implemented. I only. see files called "simple". 
