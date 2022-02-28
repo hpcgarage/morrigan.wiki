@@ -1,6 +1,6 @@
 We wish to implement ScarPhase in SST. We are primarily interested in using Ariel to gather memory traces. However, Ariel is primarily focused on capturing memory references, and therefore doesn't capture the branching information needed by ScarPhase. How can we get this information into our simulation?
 
-This document is a stream of consciousness of how I figure out how can make the right changes. Skip down to **Plan - Option 1** to see what actually needs to be done. 
+This document is an unedited stream-of-consciousness of how I worked through the code. Skip down to **Plan - Option 1** to see what actually needs to be done. 
 
 # Basics
 
