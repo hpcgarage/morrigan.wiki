@@ -12,6 +12,8 @@ We do not typically specify this parameter, so there must be a way for SST to pi
 >
 >The definition of ‘libexecdir’ is the same for all packages, so you should install your data in a subdirectory thereof. Most packages install their data under $(libexecdir)/package-name/, possibly within additional subdirectories thereof, such as $(libexecdir)/package-name/machine/version.
 
+As I installed in a custom directory, this directory is located at `~/morrigan/install/libexec/`. 
+
 # Pin Client - Current
 
 We want to extend Ariel to capture more information from the program trace. First off, what does the pin client capture?
