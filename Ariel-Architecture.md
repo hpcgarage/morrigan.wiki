@@ -82,7 +82,7 @@ Reverse engineer the instruction pointers though a map of the basic block extent
 
 3. During runtime, every memory instruction that comes through Ariel (or perhaps only some percentage of them) will go through this map, which will tell you what BB this was in.
 
-# Some Documentation
+# Some References
 
 [Pin Instrumentation Arguments](https://people.cs.vt.edu/~gback/cs6304.spring07/pin2/Doc/Pin/html/group__INST__ARGS.html)
  - Includes enums
