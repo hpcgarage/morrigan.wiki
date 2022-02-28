@@ -52,7 +52,7 @@ So, that's where we'd have to start.
 
 # Plan
 
-We need a conditional branch vector (CBRV). 
+Goal: Capture information about executed conditional branches and provide this to Ariel cores. 
 
 ## Option 1: Send conditional branch information over the tunnel
 
