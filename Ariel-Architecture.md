@@ -1,3 +1,7 @@
+We wish to implement ScarPhase in SST. We are primarily interested in using Ariel to gather memory traces. However, Ariel is primarily focused on capturing memory references, and therefore doesn't capture the branching information needed by ScarPhase. How can we get this information into our simulation?
+
+This document is a stream of consciousness of how I figure out how can make the right changes. Skip down to **Plan - Option 1** to see what actually needs to be done. 
+
 # Basics
 
 We'll look first at the files in `sst/elements/ariel/frontend/pin3`.
@@ -87,3 +91,12 @@ Reverse engineer the instruction pointers though a map of the basic block extent
 
 [SST Ariel Summary](http://sst-simulator.org/SSTPages/SSTElementAriel/)
  - I'm not sure the "Multi-Level Memory Front End" is actually implemented. I only. see files called "simple". 
+
+[Original ScarPhase Paper](https://ieeexplore.ieee.org/document/6114207)
+ - A. Sembrant, D. Eklov and E. Hagersten, "Efficient software-based online phase classification," 2011 IEEE International Symposium on Workload Characterization (IISWC), 2011, pp. 104-115, doi: 10.1109/IISWC.2011.6114207.
+
+[Extending ScarPhase with Multithreading Capabilities](https://ieeexplore.ieee.org/document/6402900)
+- A. Sembrant, D. Black-Schaffer and E. Hagersten, "Phase behavior in serial and parallel applications," 2012 IEEE International Symposium on Workload Characterization (IISWC), 2012, pp. 47-58, doi: 10.1109/IISWC.2012.6402900.
+
+[ScarPhase Github Repo](https://github.com/uart/scarphase)
+ - More ScarPhase publications in the Readme
