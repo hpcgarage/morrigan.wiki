@@ -16,11 +16,6 @@ As I installed in a custom directory, this directory is located at `~/morrigan/i
 
 What files are in fesimple.so? Judging by the Makefile, the only input file is `fesimple.cc`. This file includes pin.H so this appears to be the pintool file we want.
 
-# Pin Client - Current
-
-We want to extend Ariel to capture more information from the program trace. First off, what does the pin client capture? The file `fesimple.cc` is over 1911 lines long and appears to capture much more information that just memory info. 
-
-
 # ArielCore 
 
 Looking at `arielcore.cc`.
