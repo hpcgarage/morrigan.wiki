@@ -55,11 +55,11 @@ So, that's where we'd have to start.
 
 We need a conditional branch vector (CBRV). 
 
-## Option 1: Send CBRV Information over the Tunnel
+## Option 1: Send conditional branch information over the tunnel
 
 1. In `fesimple.cc`, extend `InstrumentInstruction` to also capture information about conditional branches. According to [this StackOverflow post](https://stackoverflow.com/a/36085641/5066109), you can detect conditional branches with `if(INS_IsBranch(ins) && INS_HasFallThrough(ins))`. This should happen around line 579.
 
-2. This function will need a new callback, like `WriteInstructionWriteOnly`, e.g. `WriteConditionalBranch`. (Note - `WriteInstructionWriteOnly` is just a wrapper that calls three other functions. We can safely just look at `WriteInstructionWrite` for reference). This function will need access to the thread id and the instruction pointer. This should be enough, but the target address, and whether it was taken or not can also be grabbed. Respectively, the first three are IARG_THREAD_ID, IARG_INST_PTR, and IARG_BRANCH_TARGET_ADDR. I'm not sure how to check if it was taken, but I don't think ScarPhase needs this. Will update if that's wrong.
+2. This function will need a new callback, like `WriteInstructionWriteOnly`, e.g. `WriteConditionalBranch`. (Note - `WriteInstructionWriteOnly` is just a wrapper that calls three other functions. We can safely just look at `WriteInstructionWrite` for reference). This function will need access to the thread id and the instruction pointer. This should be enough, but the target address, and whether it was taken or not can also be grabbed. Respectively, the first three are IARG_THREAD_ID, IARG_INST_PTR, and IARG_BRANCH_TARGET_ADDR. I'm not sure how to check if it was taken, but I don't think ScarPhase needs this. Will update if that's wrong. The I* variables are automatically set by pin. 
 
 3. New functions need to be added to properly write this information to the tunnel. Looking at WriteInstructionWrite, we will need to extend ac.command to include a command we can use, such as `ARIEL_CONDITIONAL_BRANCH`. We will then fill up the ip and addr fields as normal. We would probably need to extend this field to have space for whether a branch is taken or not. That should conclude the changes to `fesimple.cc`. 
 
@@ -71,4 +71,14 @@ We need a conditional branch vector (CBRV).
 
 ## Option 2: BB Map
 
-Reverse engineer the instruction pointers though a map of the basic block extents and knowledge of where each conditional branch is. This might be faster, but will require more engineering. 
+Reverse engineer the instruction pointers though a map of the basic block extents and knowledge of where each conditional branch is. This might be faster, but will require more engineering. I believe this approach to be inferior to Option 1 above.
+
+**Actually, I don't think this approach would work. You'd have to take a memory reference, then look backwards at what conditional branch last executed. **
+
+1. Generate a map of all basic blocks in the startup for the pintool. Look at how BBs are already looped over for an idea of how to do this. 
+
+2. You'll also need the location of every conditional branch. 
+
+2. Somehow share this information with the arielcore. Non-trivial, as these exist in separate processes. You'd likely need to create a new shared memory structure. 
+
+3. During runtime, every memory instruction that comes through Ariel (or perhaps only some percentage of them) will go through this map, which 
