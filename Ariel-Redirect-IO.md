@@ -44,7 +44,7 @@ The `.h` file needs the a struct containing redirect information. For now, it sh
 - [x] Change interface to forkPINChild to accept struct
 - [x] Use info in struct to redirect input
 - [x] Test that file was opened successfully
-- [ ] Successful build after changes
+- [x] Successful build after changes
 - [ ] Create simple program to test functionality
 
 
