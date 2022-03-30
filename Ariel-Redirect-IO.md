@@ -47,8 +47,9 @@ The `.h` file needs the a struct containing redirect information. For now, it sh
 
 
 ### Questions / Notes
-Where is there a copy of the interface Ariel in frontend/pin3/pin3frontend.h?
-There is no warning/error if the command is too long (more than 16347 chars). Lines 310-322. This should be fixed.
+- Where is there a copy of the interface Ariel in frontend/pin3/pin3frontend.h?
+
+- There is no warning/error if the command is too long (more than 16347 chars). Lines 310-322. This should be fixed.
 
 ## TODO
 - [ ] Add safety features for overwriting files
