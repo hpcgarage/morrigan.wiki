@@ -24,15 +24,17 @@ We need only look at `frontend/pin3/pin3frontend.{h,cc}` from here on out.
 - `execute_args` and `execute_env` are set in the constructor. We should make a new struct containing information on I/O redirects and also create it in the struct. Then, we will add it to the `forkPINchild` interface. 
 
 - `Pin3Frontend::forkPINChild` 
-  -  test
+  -  First builds a string `full_execute_line`. This line copies in the args from `args`. 
+  - `full_execute_line` is only used for debugging purposes
+  - Next, `fork()` is called on line 333. 
 
 ### `pin3frontend.h`
 
 The `.h` file needs the a struct containing redirect information. For now, it should include just the file names of the input and output files. If an input file is specified, we should check that it exists. We will create the output files if they don't exist, and overwrite the file in the case of `>`. 
 
-### Questions
+### Questions / Notes
 Where is there a copy of the interface Ariel in frontend/pin3/pin3frontend.h?
-
+There is no warning/error if the command is too long (more than 16347 chars). Lines 310-322. This should be fixed.
 
 ## TODO
 - [ ] Add safety features for overwriting files
