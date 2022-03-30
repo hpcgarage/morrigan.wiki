@@ -27,6 +27,10 @@ We need only look at `frontend/pin3/pin3frontend.{h,cc}` from here on out.
   -  First builds a string `full_execute_line`. This line copies in the args from `args`. 
   - `full_execute_line` is only used for debugging purposes
   - Next, `fork()` is called on line 333. 
+  - If everything goes well, the parent process returns the child pid on line 380, and the child process begins execution at 382.
+  - `execvp` is called on 398 or `execve` is called on 497.
+  - we should make our changes on line 383. 
+    - fd = creat, close(1), dup(fd), close(fd)
 
 ### `pin3frontend.h`
 
