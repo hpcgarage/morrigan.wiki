@@ -11,7 +11,7 @@ appargcount
 apparg<n>
 ```
 
-These are all things that would normally be parsed for you from a command. For instance, you would need to transform `DEBUG=1 ./myprog -n 4" into a python dict containing:
+These are all things that would normally be parsed for you from a command. For instance, you would need to transform `DEBUG=1 ./myprog -n 4` into a python dict containing:
 
 ```
 executable    = ./myprog
