@@ -36,7 +36,7 @@ We need only look at `frontend/pin3/pin3frontend.{h,cc}` from here on out.
 
 The `.h` file needs the a struct containing redirect information. For now, it should include just the file names of the input and output files. If an input file is specified, we should check that it exists. We will create the output files if they don't exist, and overwrite the file in the case of `>`. 
 
-### Plan
+## Plan
 
 - [ ] Add `appstdin` param to interface
 - [ ] Add struct to frontend `.h` file to hold redirect information
