@@ -10,3 +10,27 @@ envparamval<n>
 appargcount
 apparg<n>
 ```
+
+These are all things that would normally be parsed for you from a command. For instance, you would need to transform `DEBUG=1 ./myprog -n 4" into a python dict containing:
+
+```
+executable    = ./myprog
+envparamcount = 1
+envparamname0 = DEBUG
+envparamval0  = 1
+appargcount   = 2
+apparg0       = -n
+apparg1       = 4
+```
+
+This is rather cumbersome, and will require users to come up with utility functionality. While there are many interfaces that we could come up with, a simple one would be to let users write an entire command as they would for bash and pass it into Ariel for it to parse. 
+
+## Bashlex
+
+We can use the [bashlex](https://github.com/idank/bashlex) project to help us here. It accepts a bash command as input, parses it, and provides an AST for us to use to create the Ariel parameters. 
+
+## TODO
+-[x] Parse commands and options
+-[x] Support redirecting stdin/stdout/stderr to or from a file with <, >, and >>.
+-[ ] Parse environment variables
+-[ ] Parse standard file descriptors
