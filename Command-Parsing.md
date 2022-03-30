@@ -38,6 +38,7 @@ Right now, this functionality is implemented in the `parseAriel` function in `sp
 - [ ] Parse environment variables
 - [ ] Parse standard file descriptors
 - [ ] Integrate into SST's python frontend
+- [ ] Add support for pipes. Simulate one program after another. This is a much larger change than the rest.
 
 ## See Also
 This is related to [[Ariel stdin|Ariel-stdin]].
