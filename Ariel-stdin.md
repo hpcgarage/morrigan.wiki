@@ -10,6 +10,29 @@ This section is a somewhat stream of consciousness log of my work.
 
 ### Support new args 
 
-How do we add an argument to Ariel? We need to modify the following files:
+How do we add an argument to Ariel? Let's use the `apparg` params for reference. We need add the param to the component interface. It seems the param should also exist in the pin3 frontend. So we'll also add the param there as well.
 
 - `arielcpu.h` - add the `appstdin` param
+- `frontend/pin3/pin3frontend.h` - add the `appstdin` param
+
+We need only look at `frontend/pin3/pin3frontend.{h,cc}` from here on out.
+
+### `pin3frontend.cc`
+
+- `Pin3Frontend::init` calls `forkPINChild` during phase 0 of initialization. We don't want to mess with the launcher (which specifies the pin executable and the pintool. That leaves execute_args and execute_env to work with. Those parameters probably aren't a good place for our redirection stuff.
+
+- `execute_args` and `execute_env` are set in the constructor. We should make a new struct containing information on I/O redirects and also create it in the struct. Then, we will add it to the `forkPINchild` interface. 
+
+### `pin3frontend.h`
+
+The `.h` file needs the a struct containing redirect information. For now, it should include just the file names of the input and output files. If an input file is specified, we should check that it exists. We will create the output files if they don't exist, and overwrite the file in the case of `>`. 
+
+### Questions
+Where is there a copy of the interface Ariel in frontend/pin3/pin3frontend.h?
+
+
+## TODO
+- [ ] Add safety features for overwriting files
+
+## See Also
+This feature is related to [[Command Parsing|Command-Parsing]].
