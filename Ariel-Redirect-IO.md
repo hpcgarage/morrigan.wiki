@@ -53,6 +53,8 @@ The `.h` file needs the a struct containing redirect information. For now, it sh
 
 - There is no warning/error if the command is too long (more than 16347 chars). In `pin3frontend.cc:310-322`. This should be fixed.
 
+- **Calling output->fatal from the child doesn't seem to stop the simulation.**
+
 ## TODO
 - [ ] Add safety features for overwriting files
 
