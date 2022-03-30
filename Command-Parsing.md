@@ -29,8 +29,15 @@ This is rather cumbersome, and will require users to come up with utility functi
 
 We can use the [bashlex](https://github.com/idank/bashlex) project to help us here. It accepts a bash command as input, parses it, and provides an AST for us to use to create the Ariel parameters. 
 
+## Implementation
+Right now, this functionality is implemented in the `parseAriel` function in `specutils/ariel_utils.py` on the `spec` branch.
+
 ## TODO
--[x] Parse commands and options
--[x] Support redirecting stdin/stdout/stderr to or from a file with <, >, and >>.
--[ ] Parse environment variables
--[ ] Parse standard file descriptors
+- [x] Parse commands and options
+- [x] Support redirecting stdin/stdout/stderr to or from a file with <, >, and >>.
+- [ ] Parse environment variables
+- [ ] Parse standard file descriptors
+- [ ] Integrate into SST's python frontend
+
+## See Also
+This is related to [[Ariel stdin|Ariel-stdin]].
