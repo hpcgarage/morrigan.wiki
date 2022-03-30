@@ -46,6 +46,7 @@ The `.h` file needs the a struct containing redirect information. For now, it sh
 - [x] Test that file was opened successfully
 - [x] Successful build after changes
 - [ ] Create simple program to test functionality
+- [ ] Clean up all the printf's starting with "Patrick"
 
 
 ### Questions / Notes
