@@ -30,11 +30,21 @@ We need only look at `frontend/pin3/pin3frontend.{h,cc}` from here on out.
   - If everything goes well, the parent process returns the child pid on line 380, and the child process begins execution at 382.
   - `execvp` is called on 398 or `execve` is called on 497.
   - we should make our changes on line 383. 
-    - fd = creat, close(1), dup(fd), close(fd)
+    - `fd = creat, close(1), dup(fd), close(fd)`
 
 ### `pin3frontend.h`
 
 The `.h` file needs the a struct containing redirect information. For now, it should include just the file names of the input and output files. If an input file is specified, we should check that it exists. We will create the output files if they don't exist, and overwrite the file in the case of `>`. 
+
+### Plan
+
+- [ ] Add `appstdin` param to interface
+- [ ] Add struct to frontend `.h` file to hold redirect information
+- [ ] During Ariel init, put redirect info from param to struct
+- [ ] Change interface to forkPINChild to accept struct
+- [ ] Use info in struct to redirect input
+- [ ] Create simple program to test functionality
+
 
 ### Questions / Notes
 Where is there a copy of the interface Ariel in frontend/pin3/pin3frontend.h?
