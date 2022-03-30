@@ -30,7 +30,7 @@ This is rather cumbersome, and will require users to come up with utility functi
 We can use the [bashlex](https://github.com/idank/bashlex) project to help us here. It accepts a bash command as input, parses it, and provides an AST for us to use to create the Ariel parameters. 
 
 ## Implementation
-Right now, this functionality is implemented in the `parseAriel` function in `specutils/ariel_utils.py` on the `spec` branch.
+Right now, this functionality is implemented in the `parseAriel` function in `specutils/ariel_utils.py` on the `spec` branch. [Link](https://github.com/hpcgarage/morrigan/blob/spec/specutils/ariel_utils.py). 
 
 ## TODO
 - [x] Parse commands and options
