@@ -38,11 +38,13 @@ The `.h` file needs the a struct containing redirect information. For now, it sh
 
 ## Plan
 
-- [ ] Add `appstdin` param to interface
-- [ ] Add struct to frontend `.h` file to hold redirect information
-- [ ] During Ariel init, put redirect info from param to struct
-- [ ] Change interface to forkPINChild to accept struct
-- [ ] Use info in struct to redirect input
+- [x] Add param to interface -> `appstdin`
+- [x] Add struct to frontend `.h` file to hold redirect information -> `std::string stdin_file`
+- [x] During Ariel init, put redirect info from param to struct -> line 74
+- [x] Change interface to forkPINChild to accept struct
+- [x] Use info in struct to redirect input
+- [x] Test that file was opened successfully
+- [ ] Successful build after changes
 - [ ] Create simple program to test functionality
 
 
