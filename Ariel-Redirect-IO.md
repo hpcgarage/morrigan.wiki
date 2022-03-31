@@ -6,8 +6,6 @@ However, Ariel does not support reading from standard input, but it shouldn't be
 
 ## Work Log
 
-This section is a somewhat stream of consciousness log of my work. 
-
 ### Support new args 
 
 How do we add an argument to Ariel? Let's use the `apparg` params for reference. We need add the param to the component interface. It seems the param should also exist in the pin3 frontend. So we'll also add the param there as well.
