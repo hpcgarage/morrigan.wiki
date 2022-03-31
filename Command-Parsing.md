@@ -34,7 +34,10 @@ Right now, this functionality is implemented in the `parseAriel` function in `sp
 
 ## TODO
 - [x] Parse commands and options
-- [x] Support redirecting stdin/stdout/stderr to or from a file with <, >, and >>.
+- [x] Support redirecting stdin with <
+- [x] Support stdout >
+- [ ] Support stderr 2>
+- [ ] Support append mode for stdout/stderr
 - [ ] Parse environment variables
 - [ ] Parse standard file descriptors
 - [ ] Integrate into SST's python frontend
