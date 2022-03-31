@@ -13,7 +13,7 @@ Our work on this so far is in [specutils/generate.py](https://github.com/hpcgara
 ### Plan
 - [ ] Complete work on command parsing interface (In progress)
   - [ ] Create a PR for the official SST-core repo
-- [-] Complete work on Ariel I/O redirection (In progress)
+- [ ] Complete work on Ariel I/O redirection (In progress)
   - [ ] Create a PR for the official SST-elements repo
 - [ ] Run the `test` input for each of the six most representative SPECrate benchmarks as specified in [Experiments with SPEC CPU 2017: Similarity, Balance, Phase Behavior and SimPoints]( Experiments with SPEC CPU 2017: Similarity, Balance, Phase ...http://lca.ece.utexas.edu › UT_LCA_TR-180515-01)
 - [ ] Profile the time spent each level of a three level cache hierarchy for one of the larger workloads (`train` or `ref`, which ever is smaller)
