@@ -45,9 +45,11 @@ The `.h` file needs the a struct containing redirect information. For now, it sh
 - [x] Use info in struct to redirect input
 - [x] Test that file was opened successfully
 - [x] Successful build after changes
-- [ ] Create simple program to test functionality
-- [ ] Clean up all the printf's starting with "Patrick"
-- [ ] Fix bug where infile is deleted and the sum is 0.
+- [x] Create simple program to test functionality
+- [x] Clean up all the printf's starting with "Patrick"
+- [x] Fix bug where infile is deleted and the sum is 0.
+- [ ] Do stdout
+- [ ] Do stderr
 
 
 ### Questions / Notes
