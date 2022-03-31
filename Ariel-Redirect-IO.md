@@ -49,6 +49,7 @@ The `.h` file needs the a struct containing redirect information. For now, it sh
 - [x] Do stdout
 - [x] Do stderr
 - [x] Support append for stdout and stderr.
+- [x] Support for appending to stdout/stderr files
 
 
 ### Questions / Notes
