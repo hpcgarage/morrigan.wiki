@@ -8,4 +8,4 @@ Work on adding I/O redirection is documented in [[Ariel Redirect IO|Ariel-Redire
 
 To address the issue of the complex build system, we are creating a script that will extract the run commands from each SPEC benchmark. SPEC provides a `specinvoke` command that we can use to get the command information.
 
-Our work on this so far is in [specutils/generate.py](https://github.com/hpcgarage/morrigan/blob/spec/specutils/generate.py) on the `spec` branch of morrigan.
+Our work on this so far is in [specutils/generate.py](https://github.com/hpcgarage/morrigan/blob/spec/specutils/generate.py) on the `spec` branch of morrigan. We can take the output of this command, which looks like `benchmark < in.txt > out.txt 2> err.txt` and pass it to the new Ariel interface mentioned above. 
