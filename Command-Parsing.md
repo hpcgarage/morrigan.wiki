@@ -36,9 +36,9 @@ Right now, this functionality is implemented in the `parseAriel` function in `sp
 - [x] Parse commands and options
 - [x] Support redirecting stdin with <
 - [x] Support stdout >
-- [ ] Support stderr 2>
-- [ ] Support append mode for stdout/stderr
-- [ ] Parse environment variables
+- [x] Support stderr 2>
+- [x] Support append mode for stdout/stderr
+- [x] Parse environment variables
 - [ ] Parse standard file descriptors
 - [ ] Integrate into SST's python frontend
 - [ ] Add support for pipes. Simulate one program after another. This is a much larger change than the rest.
