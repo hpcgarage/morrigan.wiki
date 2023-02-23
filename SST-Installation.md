@@ -48,7 +48,7 @@ make install -j8
 
 ## Part 4. Testing
 
-You can test your installation with the following commands. These can be slow, especially elements. Use the `-c` flag to run tests in parallel. 
+You can test your installation with the following commands. These can be slow, especially elements. Use the `-c <N>` flag to run `N` tests in parallel. 
 
 ```bash
 sst-test-core
