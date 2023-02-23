@@ -4,12 +4,16 @@ This is a way to get SST installed that what is listed on the SST website.
 ## Mac
 `brew install autoconf automake libtool`
 
+# Installation
+
+## Step 0. Create a directory to hold SST files
+
 ```bash
 mkdir sst
 cd sst
 ```
 
-# Part 1. Environment File
+## Part 1. Environment File
 
 You will `source` this anytime you want to work with SST.
 
@@ -20,7 +24,7 @@ chmod +x env.sh
 source env.sh
 ```
 
-# Part 2. Install SST-Core
+## Part 2. Install SST-Core
 
 We'll install without MPI. You should change the `./configure` options to suit your needs. 
 
@@ -32,7 +36,7 @@ cd sst-core
 make install -j8
 ```
 
-# Part 3. Install SST-Elements
+## Part 3. Install SST-Elements
 ```bash
 cd .. # You should be in the sst/ directory
 git clone git@github.com:sstsimulator/sst-elements.git
@@ -42,9 +46,9 @@ cd sst-elements
 make install -j8
 ```
 
-# Part 4. Testing
+## Part 4. Testing
 
-You should test your installation with the following commands. These can be slow, especially elements. Use the `-c` flag to run tests in parallel. 
+You can test your installation with the following commands. These can be slow, especially elements. Use the `-c` flag to run tests in parallel. 
 
 ```bash
 sst-test-core
